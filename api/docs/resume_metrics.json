@@ -1,0 +1,433 @@
+{
+  "static": {
+    "backend_python_files": 37,
+    "frontend_source_files": 7,
+    "total_code_files": 44,
+    "backend_nonblank_lines": 1961,
+    "frontend_nonblank_lines": 1207,
+    "total_nonblank_lines": 3168,
+    "agent_tool_count": 5,
+    "agent_tools": [
+      "query_good_support",
+      "query_aftersales_by_order",
+      "ask_for_good",
+      "ask_for_order",
+      "select_aftersale"
+    ],
+    "api_endpoint_count": 7,
+    "api_endpoints": [
+      {
+        "method": "GET",
+        "path": "/sessions",
+        "file": "app\\api\\v1\\endpoints\\agents.py",
+        "function": "list_sessions"
+      },
+      {
+        "method": "DELETE",
+        "path": "/sessions/{session_id}",
+        "file": "app\\api\\v1\\endpoints\\agents.py",
+        "function": "delete_session"
+      },
+      {
+        "method": "GET",
+        "path": "/sessions/{session_id}",
+        "file": "app\\api\\v1\\endpoints\\agents.py",
+        "function": "get_session_detail"
+      },
+      {
+        "method": "POST",
+        "path": "/shipping-fee/chat",
+        "file": "app\\api\\v1\\endpoints\\agents.py",
+        "function": "chat_with_shipping_fee_agent"
+      },
+      {
+        "method": "GET",
+        "path": "",
+        "file": "app\\api\\v1\\endpoints\\health.py",
+        "function": "health_check"
+      },
+      {
+        "method": "POST",
+        "path": "/question",
+        "file": "app\\api\\v1\\endpoints\\llm.py",
+        "function": "ask_llm_question"
+      },
+      {
+        "method": "GET",
+        "path": "/users/{user_id}",
+        "file": "app\\api\\v1\\endpoints\\user.py",
+        "function": "read_user"
+      }
+    ],
+    "test_function_count": 6,
+    "test_functions": [
+      "tests\\test_api\\test_agents.py::test_chat_with_shipping_fee_agent_existing_session",
+      "tests\\test_api\\test_agents.py::test_chat_with_shipping_fee_agent_new_session",
+      "tests\\test_api\\test_agents.py::test_delete_session",
+      "tests\\test_api\\test_agents.py::test_get_session_detail",
+      "tests\\test_api\\test_health.py::test_health_check",
+      "tests\\test_api\\test_health.py::test_health_check_async"
+    ],
+    "session_ttl_hours": 24,
+    "core_business_scenarios": [
+      "goods_shipping_fee_support",
+      "order_aftersales_lookup",
+      "aftersale_shipping_fee_status",
+      "missing_information_followup"
+    ]
+  },
+  "business_effect": {
+    "mode": "offline_rule_replay",
+    "case_count": 24,
+    "scenario_count": 4,
+    "scenario_distribution": {
+      "goods_shipping_fee_support": 6,
+      "order_aftersales_lookup": 6,
+      "aftersale_shipping_fee_status": 6,
+      "missing_information_followup": 6
+    },
+    "tool_selection_accuracy": 1.0,
+    "slot_extraction_accuracy": 1.0,
+    "task_completion_rate": 1.0,
+    "clarification_hit_rate": 1.0,
+    "followup_case_count": 6,
+    "results": [
+      {
+        "id": "goods_001",
+        "scenario": "goods_shipping_fee_support",
+        "expected_tool": "query_good_support",
+        "predicted_tool": "query_good_support",
+        "expected_slots": {
+          "good_name": "食品"
+        },
+        "predicted_slots": {
+          "good_name": "食品"
+        },
+        "task_success": true
+      },
+      {
+        "id": "goods_002",
+        "scenario": "goods_shipping_fee_support",
+        "expected_tool": "query_good_support",
+        "predicted_tool": "query_good_support",
+        "expected_slots": {
+          "good_id": "123"
+        },
+        "predicted_slots": {
+          "good_id": "123"
+        },
+        "task_success": true
+      },
+      {
+        "id": "goods_003",
+        "scenario": "goods_shipping_fee_support",
+        "expected_tool": "query_good_support",
+        "predicted_tool": "query_good_support",
+        "expected_slots": {
+          "good_name": "手机壳"
+        },
+        "predicted_slots": {
+          "good_name": "手机壳"
+        },
+        "task_success": true
+      },
+      {
+        "id": "goods_004",
+        "scenario": "goods_shipping_fee_support",
+        "expected_tool": "query_good_support",
+        "predicted_tool": "query_good_support",
+        "expected_slots": {
+          "good_name": "裙子"
+        },
+        "predicted_slots": {
+          "good_name": "裙子"
+        },
+        "task_success": true
+      },
+      {
+        "id": "goods_005",
+        "scenario": "goods_shipping_fee_support",
+        "expected_tool": "query_good_support",
+        "predicted_tool": "query_good_support",
+        "expected_slots": {
+          "good_id": "456"
+        },
+        "predicted_slots": {
+          "good_id": "456"
+        },
+        "task_success": true
+      },
+      {
+        "id": "goods_006",
+        "scenario": "goods_shipping_fee_support",
+        "expected_tool": "query_good_support",
+        "predicted_tool": "query_good_support",
+        "expected_slots": {
+          "good_name": "耳机"
+        },
+        "predicted_slots": {
+          "good_name": "耳机"
+        },
+        "task_success": true
+      },
+      {
+        "id": "order_001",
+        "scenario": "order_aftersales_lookup",
+        "expected_tool": "query_aftersales_by_order",
+        "predicted_tool": "query_aftersales_by_order",
+        "expected_slots": {
+          "order_id": "123456789"
+        },
+        "predicted_slots": {
+          "order_id": "123456789"
+        },
+        "task_success": true
+      },
+      {
+        "id": "order_002",
+        "scenario": "order_aftersales_lookup",
+        "expected_tool": "query_aftersales_by_order",
+        "predicted_tool": "query_aftersales_by_order",
+        "expected_slots": {
+          "order_id": "128888"
+        },
+        "predicted_slots": {
+          "order_id": "128888"
+        },
+        "task_success": true
+      },
+      {
+        "id": "order_003",
+        "scenario": "order_aftersales_lookup",
+        "expected_tool": "query_aftersales_by_order",
+        "predicted_tool": "query_aftersales_by_order",
+        "expected_slots": {
+          "order_id": "987654321"
+        },
+        "predicted_slots": {
+          "order_id": "987654321"
+        },
+        "task_success": true
+      },
+      {
+        "id": "order_004",
+        "scenario": "order_aftersales_lookup",
+        "expected_tool": "query_aftersales_by_order",
+        "predicted_tool": "query_aftersales_by_order",
+        "expected_slots": {
+          "order_id": "120001"
+        },
+        "predicted_slots": {
+          "order_id": "120001"
+        },
+        "task_success": true
+      },
+      {
+        "id": "order_005",
+        "scenario": "order_aftersales_lookup",
+        "expected_tool": "query_aftersales_by_order",
+        "predicted_tool": "query_aftersales_by_order",
+        "expected_slots": {
+          "order_id": "555666777"
+        },
+        "predicted_slots": {
+          "order_id": "555666777"
+        },
+        "task_success": true
+      },
+      {
+        "id": "order_006",
+        "scenario": "order_aftersales_lookup",
+        "expected_tool": "query_aftersales_by_order",
+        "predicted_tool": "query_aftersales_by_order",
+        "expected_slots": {
+          "order_id": "120099"
+        },
+        "predicted_slots": {
+          "order_id": "120099"
+        },
+        "task_success": true
+      },
+      {
+        "id": "aftersale_001",
+        "scenario": "aftersale_shipping_fee_status",
+        "expected_tool": "select_aftersale",
+        "predicted_tool": "select_aftersale",
+        "expected_slots": {
+          "aftersale_id": "AS001"
+        },
+        "predicted_slots": {
+          "aftersale_id": "AS001"
+        },
+        "task_success": true
+      },
+      {
+        "id": "aftersale_002",
+        "scenario": "aftersale_shipping_fee_status",
+        "expected_tool": "select_aftersale",
+        "predicted_tool": "select_aftersale",
+        "expected_slots": {
+          "aftersale_id": "AS002"
+        },
+        "predicted_slots": {
+          "aftersale_id": "AS002"
+        },
+        "task_success": true
+      },
+      {
+        "id": "aftersale_003",
+        "scenario": "aftersale_shipping_fee_status",
+        "expected_tool": "select_aftersale",
+        "predicted_tool": "select_aftersale",
+        "expected_slots": {
+          "aftersale_id": "AS003"
+        },
+        "predicted_slots": {
+          "aftersale_id": "AS003"
+        },
+        "task_success": true
+      },
+      {
+        "id": "aftersale_004",
+        "scenario": "aftersale_shipping_fee_status",
+        "expected_tool": "select_aftersale",
+        "predicted_tool": "select_aftersale",
+        "expected_slots": {
+          "aftersale_id": "AS009"
+        },
+        "predicted_slots": {
+          "aftersale_id": "AS009"
+        },
+        "task_success": true
+      },
+      {
+        "id": "aftersale_005",
+        "scenario": "aftersale_shipping_fee_status",
+        "expected_tool": "select_aftersale",
+        "predicted_tool": "select_aftersale",
+        "expected_slots": {
+          "aftersale_id": "AS010"
+        },
+        "predicted_slots": {
+          "aftersale_id": "AS010"
+        },
+        "task_success": true
+      },
+      {
+        "id": "aftersale_006",
+        "scenario": "aftersale_shipping_fee_status",
+        "expected_tool": "select_aftersale",
+        "predicted_tool": "select_aftersale",
+        "expected_slots": {
+          "aftersale_id": "AS777"
+        },
+        "predicted_slots": {
+          "aftersale_id": "AS777"
+        },
+        "task_success": true
+      },
+      {
+        "id": "followup_001",
+        "scenario": "missing_information_followup",
+        "expected_tool": "ask_for_good",
+        "predicted_tool": "ask_for_good",
+        "expected_slots": {},
+        "predicted_slots": {},
+        "task_success": true
+      },
+      {
+        "id": "followup_002",
+        "scenario": "missing_information_followup",
+        "expected_tool": "ask_for_order",
+        "predicted_tool": "ask_for_order",
+        "expected_slots": {},
+        "predicted_slots": {},
+        "task_success": true
+      },
+      {
+        "id": "followup_003",
+        "scenario": "missing_information_followup",
+        "expected_tool": "ask_for_order",
+        "predicted_tool": "ask_for_order",
+        "expected_slots": {},
+        "predicted_slots": {},
+        "task_success": true
+      },
+      {
+        "id": "followup_004",
+        "scenario": "missing_information_followup",
+        "expected_tool": "ask_for_good",
+        "predicted_tool": "ask_for_good",
+        "expected_slots": {},
+        "predicted_slots": {},
+        "task_success": true
+      },
+      {
+        "id": "followup_005",
+        "scenario": "missing_information_followup",
+        "expected_tool": "ask_for_order",
+        "predicted_tool": "ask_for_order",
+        "expected_slots": {},
+        "predicted_slots": {},
+        "task_success": true
+      },
+      {
+        "id": "followup_006",
+        "scenario": "missing_information_followup",
+        "expected_tool": "ask_for_good",
+        "predicted_tool": "ask_for_good",
+        "expected_slots": {},
+        "predicted_slots": {},
+        "task_success": true
+      }
+    ],
+    "note": "Offline replay validates the shipping-fee routing and slot rules on a fixed business test set. Re-run with a real LLM before claiming end-to-end model accuracy."
+  },
+  "engineering_quality": {
+    "test_function_count": 6,
+    "api_endpoint_count": 7,
+    "tested_endpoint_count": 4,
+    "tested_endpoint_functions": [
+      "chat_with_shipping_fee_agent",
+      "delete_session",
+      "get_session_detail",
+      "health_check"
+    ],
+    "endpoint_test_coverage": 0.5714,
+    "agent_endpoint_test_coverage": 0.75,
+    "python_compile": {
+      "python_file_count": 38,
+      "compile_passed": 38,
+      "compile_failed": 0,
+      "compile_pass_rate": 1.0,
+      "failed_files": []
+    },
+    "note": "Endpoint coverage is mapped from existing pytest names and endpoint function names; it is a quality signal, not line coverage."
+  },
+  "mock_api_benchmark": {
+    "mode": "mocked_agent_api_wrapper",
+    "requests": 100,
+    "warmup_requests": 5,
+    "success": 100,
+    "failures": 0,
+    "success_rate": 1.0,
+    "avg_latency_ms": 0.5,
+    "p50_latency_ms": 0.5,
+    "p95_latency_ms": 0.7,
+    "throughput_rps": 2004.12,
+    "note": "This excludes real LLM latency and measures FastAPI/session wrapper overhead only."
+  },
+  "concurrent_mock_api_benchmark": {
+    "mode": "concurrent_mocked_agent_api_wrapper",
+    "requests": 200,
+    "concurrency": 20,
+    "success": 200,
+    "failures": 0,
+    "success_rate": 1.0,
+    "avg_latency_ms": 8.09,
+    "p50_latency_ms": 8.7,
+    "p95_latency_ms": 10.39,
+    "throughput_rps": 2042.3,
+    "note": "This excludes real LLM latency and uses a mocked agent for API/session wrapper benchmarking."
+  }
+}
